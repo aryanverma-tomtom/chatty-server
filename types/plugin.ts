@@ -29,11 +29,13 @@ export interface PluginKey {
 }
 
 export enum PluginID {
-  GOOGLE_SEARCH = "google-search"
+  GOOGLE_SEARCH = "google-search",
+  AI_TELEMETRY_ASSISTANT = "ai-telemetry-assistant"
 }
 
 export enum PluginName {
-  GOOGLE_SEARCH = "Google Search"
+  GOOGLE_SEARCH = "Google Search",
+  AI_TELEMETRY_ASSISTANT = "AI Telemetry Assistant"
 }
 
 export const Plugins: Record<PluginID, Plugin> = {
@@ -47,6 +49,20 @@ export const Plugins: Record<PluginID, Plugin> = {
       },
       {
         key: "GOOGLE_CSE_ID",
+        value: ""
+      }
+    ]
+  },
+  [PluginID.AI_TELEMETRY_ASSISTANT]: {
+    id: PluginID.AI_TELEMETRY_ASSISTANT,
+    name: PluginName.AI_TELEMETRY_ASSISTANT,
+    requiredKeys: [
+      {
+        key: "DATABRICKS_JDBC_URL",
+        value: ""
+      },
+      {
+        key: "DATABRICKS_TOKEN_PASSPHRASE",
         value: ""
       }
     ]

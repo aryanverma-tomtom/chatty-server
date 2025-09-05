@@ -113,7 +113,7 @@ const Chat = memo(({stopConversationRef}: Props) => {
       let body
       if (!plugin) {
         body = chatBody
-      } else {
+      } else if (plugin.id === "google-search") {
         body = {
           ...chatBody,
           googleAPIKey: pluginKeys
@@ -123,6 +123,18 @@ const Chat = memo(({stopConversationRef}: Props) => {
             .find((key) => key.pluginId === "google-search")
             ?.requiredKeys.find((key) => key.key === "GOOGLE_CSE_ID")?.value
         }
+      } else if (plugin.id === "ai-telemetry-assistant") {
+        body = {
+          ...chatBody,
+          databricksJdbcUrl: pluginKeys
+            .find((key) => key.pluginId === "ai-telemetry-assistant")
+            ?.requiredKeys.find((key) => key.key === "DATABRICKS_JDBC_URL")?.value,
+          databricksTokenPassphrase: pluginKeys
+            .find((key) => key.pluginId === "ai-telemetry-assistant")
+            ?.requiredKeys.find((key) => key.key === "DATABRICKS_TOKEN_PASSPHRASE")?.value
+        }
+      } else {
+        body = chatBody
       }
       const controller = new AbortController()
 

@@ -1,0 +1,1540 @@
+announcementcollision
+col_name                                 |data_type     |comment|
+-----------------------------------------+--------------+-------+
+Trace_UUID                               |string        |       |
+Trace_FLEET                              |string        |       |
+Trace_CORRELATION_ID                     |string        |       |
+utc                                      |bigint        |       |
+lon                                      |double        |       |
+lat                                      |double        |       |
+alt                                      |double        |       |
+byteSize                                 |int           |       |
+preferredAnnouncement_endOffset          |double        |       |
+preferredAnnouncement_functionalRoadClass|int           |       |
+preferredAnnouncement_locale             |string        |       |
+preferredAnnouncement_priority           |string        |       |
+preferredAnnouncement_priorityNumber     |int           |       |
+preferredAnnouncement_roadSpeed          |double        |       |
+preferredAnnouncement_source             |string        |       |
+preferredAnnouncement_ssmlMessage        |string        |       |
+preferredAnnouncement_startOffset        |double        |       |
+preferredAnnouncement_type               |string        |       |
+preferredAnnouncement_urbanArea          |boolean       |       |
+ignoredAnnouncements_endOffset           |array<double> |       |
+ignoredAnnouncements_functionalRoadClass |array<int>    |       |
+ignoredAnnouncements_locale              |array<string> |       |
+ignoredAnnouncements_priority            |array<string> |       |
+ignoredAnnouncements_priorityNumber      |array<int>    |       |
+ignoredAnnouncements_roadSpeed           |array<double> |       |
+ignoredAnnouncements_source              |array<string> |       |
+ignoredAnnouncements_ssmlMessage         |array<string> |       |
+ignoredAnnouncements_startOffset         |array<double> |       |
+ignoredAnnouncements_type                |array<string> |       |
+ignoredAnnouncements_urbanArea           |array<boolean>|       |
+fromTime                                 |timestamp     |       |
+Meta_LoadDate                            |string        |       |
+Meta_LoadPipelineName                    |string        |       |
+TraceDate                                |string        |       |
+preferredAnnouncement_announcementId     |bigint        |       |
+ignoredAnnouncements_announcementId      |array<bigint> |       |
+# Partition Information                  |              |       |
+# col_name                               |data_type     |comment|
+TraceDate                                |string        |       |
+
+autocompleteapicall
+col_name               |data_type    |comment|
+-----------------------+-------------+-------+
+Trace_UUID             |string       |       |
+Trace_FLEET            |string       |       |
+Trace_CORRELATION_ID   |string       |       |
+utc                    |bigint       |       |
+lon                    |double       |       |
+lat                    |double       |       |
+alt                    |double       |       |
+byteSize               |int          |       |
+httpResponseCode       |string       |       |
+requestedDataSources   |array<string>|       |
+responseDataSources    |array<string>|       |
+responseStatus         |string       |       |
+responseTime           |bigint       |       |
+source                 |string       |       |
+fromTime               |timestamp    |       |
+Meta_LoadDate          |string       |       |
+Meta_LoadPipelineName  |string       |       |
+TraceDate              |string       |       |
+# Partition Information|             |       |
+# col_name             |data_type    |comment|
+TraceDate              |string       |       |
+
+batterystatus
+col_name                     |data_type                                      |comment|
+-----------------------------+-----------------------------------------------+-------+
+Trace_UUID                   |string                                         |       |
+Trace_FLEET                  |string                                         |       |
+Trace_CORRELATION_ID         |string                                         |       |
+utc                          |bigint                                         |       |
+lon                          |double                                         |       |
+lat                          |double                                         |       |
+alt                          |double                                         |       |
+byteSize                     |int                                            |       |
+auxiliaryConsumptionW        |float                                          |       |
+batteryTemperature           |float                                          |       |
+chargePercent                |float                                          |       |
+chargeWh                     |float                                          |       |
+consumedAuxiliaryEnergyWh    |float                                          |       |
+displayedBatteryPercent      |float                                          |       |
+estimatedRemainingRange      |double                                         |       |
+lowPowerConsumptionW         |float                                          |       |
+maxChargeWh                  |float                                          |       |
+maxTargetBatteryTemperature  |float                                          |       |
+measuredAuxiliaryConsumptionW|float                                          |       |
+minTargetBatteryTemperature  |float                                          |       |
+chargeType                   |array<string>                                  |       |
+fromTime                     |timestamp                                      |       |
+Meta_LoadDate                |string                                         |       |
+Meta_LoadPipelineName        |string                                         |       |
+TraceDate                    |string                                         |       |
+chargeValues                 |array<struct<chargeType:string,chargeWh:float>>|       |
+maxChargeValues              |array<struct<chargeType:string,chargeWh:float>>|       |
+# Partition Information      |                                               |       |
+# col_name                   |data_type                                      |comment|
+TraceDate                    |string                                         |       |
+
+chargingstatus
+col_name                     |data_type|comment|
+-----------------------------+---------+-------+
+Trace_UUID                   |string   |       |
+Trace_FLEET                  |string   |       |
+Trace_CORRELATION_ID         |string   |       |
+utc                          |bigint   |       |
+lon                          |double   |       |
+lat                          |double   |       |
+alt                          |double   |       |
+byteSize                     |int      |       |
+chargeWh                     |float    |       |
+chargingActivityType         |string   |       |
+maxMeasuredParkPower         |float    |       |
+maxParkPower                 |float    |       |
+parkUUID                     |string   |       |
+predictedChargeAtDeparture   |float    |       |
+predictedChargingEndTimestamp|bigint   |       |
+proposedConnectorType        |string   |       |
+proposedCurrentType          |string   |       |
+roadType                     |string   |       |
+waypointType                 |string   |       |
+fromTime                     |timestamp|       |
+Meta_LoadDate                |string   |       |
+Meta_LoadPipelineName        |string   |       |
+TraceDate                    |string   |       |
+# Partition Information      |         |       |
+# col_name                   |data_type|comment|
+TraceDate                    |string   |       |
+
+connectivitystatechange
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+Trace_FLEET            |string   |       |
+Trace_CORRELATION_ID   |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+byteSize               |int      |       |
+connectivityState      |string   |       |
+fromTime               |timestamp|       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+TraceDate              |string   |       |
+connectionType         |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+datametricsbundle
+col_name                          |data_type                                                                                                                                                                  |comment|
+----------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID                        |string                                                                                                                                                                     |       |
+Trace_FLEET                       |string                                                                                                                                                                     |       |
+Trace_CORRELATION_ID              |string                                                                                                                                                                     |       |
+utc                               |bigint                                                                                                                                                                     |       |
+lon                               |double                                                                                                                                                                     |       |
+lat                               |double                                                                                                                                                                     |       |
+alt                               |double                                                                                                                                                                     |       |
+byteSize                          |int                                                                                                                                                                        |       |
+cacheRequestMetrics               |array<struct<cacheRequestStatus:string,dataType:string,id:bigint>>                                                                                                         |       |
+dataCorruptionMetrics             |array<struct<dataErrorType:string,dataOrigin:string,dataType:string,id:bigint>>                                                                                            |       |
+dataDownloadMetrics               |array<struct<connectionType:string,dataSize:bigint,dataType:string,durationMillis:bigint,httpResponseGroup:string,transferDuration:bigint,triggerType:string,id:bigint>>   |       |
+dataUpdatedMetrics                |array<struct<blockedByReadersDuration:bigint,blockedByReadersDurationMillis:bigint,count:int,dataType:string,timeToApplyDuration:bigint,timeToApplyDurationMillis:bigint>> |       |
+dataUploadMetrics                 |array<struct<connectionType:string,dataSize:bigint,dataType:string,durationMillis:bigint,httpResponseGroup:string,transferDuration:bigint,triggerType:string,id:bigint>>   |       |
+summaryCacheRequestMetrics        |array<struct<cacheRequestStatus:string,dataType:string,count:bigint>>                                                                                                      |       |
+summaryUploadMetrics              |array<struct<connectionType:string,dataSize:bigint,dataType:string,durationMillis:bigint,httpResponseGroup:string,transferDuration:bigint,triggerType:string,count:bigint>>|       |
+fromTime                          |timestamp                                                                                                                                                                  |       |
+Meta_LoadDate                     |string                                                                                                                                                                     |       |
+Meta_LoadPipelineName             |string                                                                                                                                                                     |       |
+TraceDate                         |string                                                                                                                                                                     |       |
+cacheFlushMetrics                 |array<struct<cacheRequestStatus:string,dataType:string,id:bigint,cacheType:string,count:int,flushedSizeBytes:int,reason:string>>                                           |       |
+summaryDownloadMetrics            |array<struct<connectionType:string,dataSize:bigint,dataType:string,httpResponseGroup:string,transferDuration:bigint,triggerType:string,count:bigint>>                      |       |
+dataDownloadedAfterEvictionMetrics|array<struct<count:int,dataType:string,daysSinceEvicted:int>>                                                                                                              |       |
+dataEvictedMetrics                |array<struct<count:int,dataType:string,daysSinceLastUsed:int,evictionTriggerType:string,tileExpiredCount:int>>                                                             |       |
+# Partition Information           |                                                                                                                                                                           |       |
+# col_name                        |data_type                                                                                                                                                                  |comment|
+TraceDate                         |string                                                                                                                                                                     |       |
+
+datametricsbundle_cacherequestmetrics
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+TraceDate              |string   |       |
+utc                    |bigint   |       |
+cacheRequestStatus     |string   |       |
+dataType               |string   |       |
+id                     |bigint   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+datametricsbundle_summarycacherequestmetrics
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+TraceDate              |string   |       |
+utc                    |bigint   |       |
+cacheRequestStatus     |string   |       |
+dataType               |string   |       |
+count                  |bigint   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+datametricsbundle_summarydownloadmetrics
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+TraceDate              |string   |       |
+utc                    |bigint   |       |
+connectionType         |string   |       |
+dataSize               |bigint   |       |
+dataType               |string   |       |
+httpResponseGroup      |string   |       |
+transferDuration       |bigint   |       |
+triggerType            |string   |       |
+count                  |bigint   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+datastore
+col_name                        |data_type                                                                                                                                                                                          |comment|
+--------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID                      |string                                                                                                                                                                                             |       |
+Trace_FLEET                     |string                                                                                                                                                                                             |       |
+Trace_CORRELATION_ID            |string                                                                                                                                                                                             |       |
+utc                             |bigint                                                                                                                                                                                             |       |
+lon                             |double                                                                                                                                                                                             |       |
+lat                             |double                                                                                                                                                                                             |       |
+alt                             |double                                                                                                                                                                                             |       |
+byteSize                        |int                                                                                                                                                                                                |       |
+dataStoreEventType              |string                                                                                                                                                                                             |       |
+navigationTileStoreConfiguration|struct<geopoliticalView:string,maxCacheSizeBytes:bigint,prefetchingAreaRadius:double,prefetchingCorridorWidth:double,prefetchingMinCorridorLength:double,tileRefreshPeriod:bigint,storeType:string>|       |
+fromTime                        |timestamp                                                                                                                                                                                          |       |
+Meta_LoadDate                   |string                                                                                                                                                                                             |       |
+Meta_LoadPipelineName           |string                                                                                                                                                                                             |       |
+TraceDate                       |string                                                                                                                                                                                             |       |
+diskSpaceUsed                   |struct<configuredMaxSizeBytes:bigint,count:bigint,dataType:string,inCacheSizeBytes:bigint,onDiskSizeBytes:bigint>                                                                                  |       |
+# Partition Information         |                                                                                                                                                                                                   |       |
+# col_name                      |data_type                                                                                                                                                                                          |comment|
+TraceDate                       |string                                                                                                                                                                                             |       |
+
+datastore_test
+col_name                        |data_type                                                                                                                                                                                          |comment|
+--------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID                      |string                                                                                                                                                                                             |       |
+Trace_FLEET                     |string                                                                                                                                                                                             |       |
+Trace_CORRELATION_ID            |string                                                                                                                                                                                             |       |
+utc                             |bigint                                                                                                                                                                                             |       |
+lon                             |double                                                                                                                                                                                             |       |
+lat                             |double                                                                                                                                                                                             |       |
+alt                             |double                                                                                                                                                                                             |       |
+byteSize                        |int                                                                                                                                                                                                |       |
+dataStoreEventType              |string                                                                                                                                                                                             |       |
+navigationTileStoreConfiguration|struct<geopoliticalView:string,maxCacheSizeBytes:bigint,prefetchingAreaRadius:double,prefetchingCorridorWidth:double,prefetchingMinCorridorLength:double,tileRefreshPeriod:bigint,storeType:string>|       |
+fromTime                        |timestamp                                                                                                                                                                                          |       |
+Meta_LoadDate                   |string                                                                                                                                                                                             |       |
+Meta_LoadPipelineName           |string                                                                                                                                                                                             |       |
+TraceDate                       |string                                                                                                                                                                                             |       |
+diskSpaceUsed                   |struct<configuredMaxSizeBytes:bigint,count:bigint,dataType:string,inCacheSizeBytes:bigint,onDiskSizeBytes:bigint>                                                                                  |       |
+
+decodedhazard
+col_name                |data_type                                                                                                                                                         |comment|
+------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID              |string                                                                                                                                                            |       |
+Trace_FLEET             |string                                                                                                                                                            |       |
+Trace_CORRELATION_ID    |string                                                                                                                                                            |       |
+utc                     |bigint                                                                                                                                                            |       |
+lon                     |double                                                                                                                                                            |       |
+lat                     |double                                                                                                                                                            |       |
+alt                     |double                                                                                                                                                            |       |
+byteSize                |int                                                                                                                                                               |       |
+decodeTime              |int                                                                                                                                                               |       |
+hazardType              |string                                                                                                                                                            |       |
+isIncompleteMapData     |boolean                                                                                                                                                           |       |
+locationCategory        |string                                                                                                                                                            |       |
+matchedSegmentStretches |array<struct<segmentEndLocation:struct<lon:double,lat:double,alt:double>,segmentMatchStatus:string,segmentStartLocation:struct<lon:double,lat:double,alt:double>>>|       |
+openLRDecodedLength     |double                                                                                                                                                            |       |
+openLRDecoderDataVersion|int                                                                                                                                                               |       |
+openLRDecoderType       |string                                                                                                                                                            |       |
+openLRDecodingStatus    |string                                                                                                                                                            |       |
+openLRLocationRef       |string                                                                                                                                                            |       |
+fromTime                |timestamp                                                                                                                                                         |       |
+Meta_LoadDate           |string                                                                                                                                                            |       |
+Meta_LoadPipelineName   |string                                                                                                                                                            |       |
+TraceDate               |string                                                                                                                                                            |       |
+mapDataSource           |string                                                                                                                                                            |       |
+# Partition Information |                                                                                                                                                                  |       |
+# col_name              |data_type                                                                                                                                                         |comment|
+TraceDate               |string                                                                                                                                                            |       |
+
+deviceperformance
+col_name                    |data_type                              |comment|
+----------------------------+---------------------------------------+-------+
+Trace_UUID                  |string                                 |       |
+Trace_FLEET                 |string                                 |       |
+Trace_CORRELATION_ID        |string                                 |       |
+utc                         |bigint                                 |       |
+lon                         |double                                 |       |
+lat                         |double                                 |       |
+alt                         |double                                 |       |
+byteSize                    |int                                    |       |
+averageCpuUsagePercent      |float                                  |       |
+averageFrameRenderTime      |float                                  |       |
+cpuUsagePercentiles         |array<struct<point:string,score:float>>|       |
+frameRenderTimePercentiles  |array<struct<point:string,score:float>>|       |
+maxTotalMemoryUsageSizeBytes|bigint                                 |       |
+samplingPeriod              |bigint                                 |       |
+fromTime                    |timestamp                              |       |
+Meta_LoadDate               |string                                 |       |
+Meta_LoadPipelineName       |string                                 |       |
+TraceDate                   |string                                 |       |
+# Partition Information     |                                       |       |
+# col_name                  |data_type                              |comment|
+TraceDate                   |string                                 |       |
+
+evenumerationapicall
+col_name               |data_type    |comment|
+-----------------------+-------------+-------+
+Trace_UUID             |string       |       |
+Trace_FLEET            |string       |       |
+Trace_CORRELATION_ID   |string       |       |
+utc                    |bigint       |       |
+lon                    |double       |       |
+lat                    |double       |       |
+alt                    |double       |       |
+byteSize               |int          |       |
+httpResponseCode       |string       |       |
+requestedDataSources   |array<string>|       |
+responseDataSources    |array<string>|       |
+responseStatus         |string       |       |
+responseTime           |bigint       |       |
+source                 |string       |       |
+evSearchEnumerationType|string       |       |
+fromTime               |timestamp    |       |
+Meta_LoadDate          |string       |       |
+Meta_LoadPipelineName  |string       |       |
+TraceDate              |string       |       |
+# Partition Information|             |       |
+# col_name             |data_type    |comment|
+TraceDate              |string       |       |
+
+evpoidetailsapicall
+col_name               |data_type    |comment|
+-----------------------+-------------+-------+
+Trace_UUID             |string       |       |
+Trace_FLEET            |string       |       |
+Trace_CORRELATION_ID   |string       |       |
+utc                    |bigint       |       |
+lon                    |double       |       |
+lat                    |double       |       |
+alt                    |double       |       |
+byteSize               |int          |       |
+httpResponseCode       |string       |       |
+requestedDataSources   |array<string>|       |
+responseDataSources    |array<string>|       |
+responseStatus         |string       |       |
+responseTime           |bigint       |       |
+source                 |string       |       |
+fromTime               |timestamp    |       |
+Meta_LoadDate          |string       |       |
+Meta_LoadPipelineName  |string       |       |
+TraceDate              |string       |       |
+# Partition Information|             |       |
+# col_name             |data_type    |comment|
+TraceDate              |string       |       |
+
+evsearchapicall
+col_name                    |data_type                               |comment|
+----------------------------+----------------------------------------+-------+
+Trace_UUID                  |string                                  |       |
+Trace_FLEET                 |string                                  |       |
+Trace_CORRELATION_ID        |string                                  |       |
+utc                         |bigint                                  |       |
+lon                         |double                                  |       |
+lat                         |double                                  |       |
+alt                         |double                                  |       |
+byteSize                    |int                                     |       |
+httpResponseCode            |string                                  |       |
+requestedDataSources        |array<string>                           |       |
+responseDataSources         |array<string>                           |       |
+responseStatus              |string                                  |       |
+responseTime                |bigint                                  |       |
+source                      |string                                  |       |
+cpoFilterApplied            |boolean                                 |       |
+cpoPreferenceApplied        |boolean                                 |       |
+emspFilterApplied           |boolean                                 |       |
+emspPreferenceApplied       |boolean                                 |       |
+geobiasProvided             |boolean                                 |       |
+geopoliticalView            |string                                  |       |
+nearbyPoiCategoriesRequested|boolean                                 |       |
+plugAndChargeFilterApplied  |boolean                                 |       |
+rectangleGeometryProvided   |boolean                                 |       |
+routeProvided               |boolean                                 |       |
+searchLocation              |struct<lon:double,lat:double,alt:double>|       |
+statusFilterApplied         |boolean                                 |       |
+fromTime                    |timestamp                               |       |
+Meta_LoadDate               |string                                  |       |
+Meta_LoadPipelineName       |string                                  |       |
+TraceDate                   |string                                  |       |
+# Partition Information     |                                        |       |
+# col_name                  |data_type                               |comment|
+TraceDate                   |string                                  |       |
+
+failedtrafficapicall
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+Trace_FLEET            |string   |       |
+Trace_CORRELATION_ID   |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+byteSize               |int      |       |
+additionalInformation  |string   |       |
+failedAPICall          |string   |       |
+failureMessage         |string   |       |
+failureReason          |string   |       |
+fromTime               |timestamp|       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+TraceDate              |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+horizontraffic
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+Trace_FLEET            |string   |       |
+Trace_CORRELATION_ID   |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+byteSize               |int      |       |
+ageOnClient            |bigint   |       |
+category               |string   |       |
+mapDataSource          |string   |       |
+routeSource            |string   |       |
+source                 |string   |       |
+trafficConditionType   |string   |       |
+trafficLocation        |string   |       |
+fromTime               |timestamp|       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+TraceDate              |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+hybridnavigation
+col_name                 |data_type|comment|
+-------------------------+---------+-------+
+Trace_UUID               |string   |       |
+Trace_FLEET              |string   |       |
+Trace_CORRELATION_ID     |string   |       |
+utc                      |bigint   |       |
+lon                      |double   |       |
+lat                      |double   |       |
+alt                      |double   |       |
+byteSize                 |int      |       |
+dataSource               |string   |       |
+domain                   |string   |       |
+fallbackRouteReplanReason|string   |       |
+navigationType           |string   |       |
+fromTime                 |timestamp|       |
+Meta_LoadDate            |string   |       |
+Meta_LoadPipelineName    |string   |       |
+TraceDate                |string   |       |
+# Partition Information  |         |       |
+# col_name               |data_type|comment|
+TraceDate                |string   |       |
+
+lanelevelguidancesessionend
+col_name               |data_type                                                                                                                                                                                        |comment|
+-----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID             |string                                                                                                                                                                                           |       |
+Trace_FLEET            |string                                                                                                                                                                                           |       |
+Trace_CORRELATION_ID   |string                                                                                                                                                                                           |       |
+utc                    |bigint                                                                                                                                                                                           |       |
+lon                    |double                                                                                                                                                                                           |       |
+lat                    |double                                                                                                                                                                                           |       |
+alt                    |double                                                                                                                                                                                           |       |
+byteSize               |int                                                                                                                                                                                              |       |
+dataCoverageBounds     |struct<end:struct<distanceOnRoute:double,positionOnRoute:struct<lon:double,lat:double,alt:double>>,start:struct<distanceOnRoute:double,positionOnRoute:struct<lon:double,lat:double,alt:double>>>|       |
+scenarioBounds         |struct<end:struct<distanceOnRoute:double,positionOnRoute:struct<lon:double,lat:double,alt:double>>,start:struct<distanceOnRoute:double,positionOnRoute:struct<lon:double,lat:double,alt:double>>>|       |
+fromTime               |timestamp                                                                                                                                                                                        |       |
+Meta_LoadDate          |string                                                                                                                                                                                           |       |
+Meta_LoadPipelineName  |string                                                                                                                                                                                           |       |
+TraceDate              |string                                                                                                                                                                                           |       |
+# Partition Information|                                                                                                                                                                                                 |       |
+# col_name             |data_type                                                                                                                                                                                        |comment|
+TraceDate              |string                                                                                                                                                                                           |       |
+
+lanelevelguidancestats
+col_name               |data_type                                                                                                                                      |comment|
+-----------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID             |string                                                                                                                                         |       |
+Trace_FLEET            |string                                                                                                                                         |       |
+Trace_CORRELATION_ID   |string                                                                                                                                         |       |
+utc                    |bigint                                                                                                                                         |       |
+lon                    |double                                                                                                                                         |       |
+lat                    |double                                                                                                                                         |       |
+alt                    |double                                                                                                                                         |       |
+byteSize               |int                                                                                                                                            |       |
+failurePercent         |float                                                                                                                                          |       |
+numberOfLaneScenarios  |int                                                                                                                                            |       |
+failedScenarios        |array<struct<endPosition:struct<lon:double,lat:double,alt:double>,failureReason:string,startPosition:struct<lon:double,lat:double,alt:double>>>|       |
+fromTime               |timestamp                                                                                                                                      |       |
+Meta_LoadDate          |string                                                                                                                                         |       |
+Meta_LoadPipelineName  |string                                                                                                                                         |       |
+TraceDate              |string                                                                                                                                         |       |
+# Partition Information|                                                                                                                                               |       |
+# col_name             |data_type                                                                                                                                      |comment|
+TraceDate              |string                                                                                                                                         |       |
+
+lanelevelvisualizationsessionstats
+col_name               |data_type                                                                                                                                                                                        |comment|
+-----------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID             |string                                                                                                                                                                                           |       |
+Trace_FLEET            |string                                                                                                                                                                                           |       |
+Trace_CORRELATION_ID   |string                                                                                                                                                                                           |       |
+utc                    |bigint                                                                                                                                                                                           |       |
+lon                    |double                                                                                                                                                                                           |       |
+lat                    |double                                                                                                                                                                                           |       |
+alt                    |double                                                                                                                                                                                           |       |
+byteSize               |int                                                                                                                                                                                              |       |
+result                 |string                                                                                                                                                                                           |       |
+stateChanges           |array<struct<location:struct<distanceOnRoute:double,positionOnRoute:struct<lon:double,lat:double,alt:double>>,state:string,value:boolean>>                                                       |       |
+stretch                |struct<end:struct<distanceOnRoute:double,positionOnRoute:struct<lon:double,lat:double,alt:double>>,start:struct<distanceOnRoute:double,positionOnRoute:struct<lon:double,lat:double,alt:double>>>|       |
+fromTime               |timestamp                                                                                                                                                                                        |       |
+Meta_LoadDate          |string                                                                                                                                                                                           |       |
+Meta_LoadPipelineName  |string                                                                                                                                                                                           |       |
+TraceDate              |string                                                                                                                                                                                           |       |
+# Partition Information|                                                                                                                                                                                                 |       |
+# col_name             |data_type                                                                                                                                                                                        |comment|
+TraceDate              |string                                                                                                                                                                                           |       |
+
+maploaded
+col_name                 |data_type|comment|
+-------------------------+---------+-------+
+Trace_UUID               |string   |       |
+Trace_FLEET              |string   |       |
+Trace_CORRELATION_ID     |string   |       |
+utc                      |bigint   |       |
+lon                      |double   |       |
+lat                      |double   |       |
+alt                      |double   |       |
+byteSize                 |int      |       |
+dpi                      |int      |       |
+mapInitializationDuration|bigint   |       |
+mapLoadingDuration       |bigint   |       |
+mapRenderer              |string   |       |
+width                    |int      |       |
+height                   |int      |       |
+sceneReadyDuration       |bigint   |       |
+styleLoadingDuration     |bigint   |       |
+fromTime                 |timestamp|       |
+Meta_LoadDate            |string   |       |
+Meta_LoadPipelineName    |string   |       |
+TraceDate                |string   |       |
+uiFrameworkType          |string   |       |
+initialViewportCameraMode|string   |       |
+# Partition Information  |         |       |
+# col_name               |data_type|comment|
+TraceDate                |string   |       |
+
+mapmatchjump
+col_name               |data_type                                                                                                                                                                                                                                                      |comment|
+-----------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID             |string                                                                                                                                                                                                                                                         |       |
+Trace_FLEET            |string                                                                                                                                                                                                                                                         |       |
+Trace_CORRELATION_ID   |string                                                                                                                                                                                                                                                         |       |
+lon                    |double                                                                                                                                                                                                                                                         |       |
+lat                    |double                                                                                                                                                                                                                                                         |       |
+alt                    |double                                                                                                                                                                                                                                                         |       |
+byteSize               |int                                                                                                                                                                                                                                                            |       |
+distanceToPrevCrossing |double                                                                                                                                                                                                                                                         |       |
+inputProcessor         |string                                                                                                                                                                                                                                                         |       |
+jumpDistance           |double                                                                                                                                                                                                                                                         |       |
+matcherType            |string                                                                                                                                                                                                                                                         |       |
+navigationType         |string                                                                                                                                                                                                                                                         |       |
+roadProperties         |struct<bridge:boolean,bridgeName:string,complexIntersection:boolean,dividedRoad:boolean,drivingSide:string,overpass:boolean,roadCondition:string,roadType:string,tollRoad:boolean,transitProhibited:boolean,tunnel:boolean,tunnelName:string,underpass:boolean,|       |
+timeToPrevCrossingSecs |bigint                                                                                                                                                                                                                                                         |       |
+mapMatchingResults     |array<struct<alternativeLocations:array<struct<bestMatchedPosition:struct<lon:double,lat:double,alt:double>,lineSegmentBearing:float,matchingConfidence:int,offRoad:boolean>>,elapsedTimeNanos:bigint,followedRoutesCount:int,horizontalAccuracy:float,location|       |
+fromTime               |timestamp                                                                                                                                                                                                                                                      |       |
+Meta_LoadDate          |string                                                                                                                                                                                                                                                         |       |
+Meta_LoadPipelineName  |string                                                                                                                                                                                                                                                         |       |
+TraceDate              |string                                                                                                                                                                                                                                                         |       |
+isPathExpansionEnabled |boolean                                                                                                                                                                                                                                                        |       |
+# Partition Information|                                                                                                                                                                                                                                                               |       |
+# col_name             |data_type                                                                                                                                                                                                                                                      |comment|
+TraceDate              |string                                                                                                                                                                                                                                                         |       |
+
+mapstyleloaded
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+Trace_FLEET            |string   |       |
+Trace_CORRELATION_ID   |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+byteSize               |int      |       |
+darkStyle              |boolean  |       |
+styleChecksum          |string   |       |
+styleUri               |string   |       |
+fromTime               |timestamp|       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+TraceDate              |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+mostprobablepathreset
+col_name                  |data_type|comment|
+--------------------------+---------+-------+
+Trace_UUID                |string   |       |
+Trace_FLEET               |string   |       |
+Trace_CORRELATION_ID      |string   |       |
+utc                       |bigint   |       |
+lon                       |double   |       |
+lat                       |double   |       |
+alt                       |double   |       |
+byteSize                  |int      |       |
+hasRoute                  |boolean  |       |
+matchedBearing            |float    |       |
+matchedVehiclePosition_lon|double   |       |
+matchedVehiclePosition_lat|double   |       |
+matchedVehiclePosition_alt|double   |       |
+onRoute                   |boolean  |       |
+rawBearing                |float    |       |
+rawVehiclePosition_lon    |double   |       |
+rawVehiclePosition_lat    |double   |       |
+rawVehiclePosition_alt    |double   |       |
+resetReason               |string   |       |
+fromTime                  |timestamp|       |
+Meta_LoadDate             |string   |       |
+Meta_LoadPipelineName     |string   |       |
+TraceDate                 |string   |       |
+# Partition Information   |         |       |
+# col_name                |data_type|comment|
+TraceDate                 |string   |       |
+
+mqttconnectivityfailure
+col_name                |data_type|comment|
+------------------------+---------+-------+
+Trace_UUID              |string   |       |
+Trace_FLEET             |string   |       |
+Trace_CORRELATION_ID    |string   |       |
+utc                     |bigint   |       |
+lon                     |double   |       |
+lat                     |double   |       |
+alt                     |double   |       |
+byteSize                |int      |       |
+clientLibraryType       |string   |       |
+clientTimeout           |bigint   |       |
+clientType              |string   |       |
+endpointUri             |string   |       |
+failureReasonCode       |int      |       |
+failureType             |string   |       |
+keepAliveInterval       |bigint   |       |
+tokenExpirationTimestamp|bigint   |       |
+fromTime                |timestamp|       |
+Meta_LoadDate           |string   |       |
+Meta_LoadPipelineName   |string   |       |
+TraceDate               |string   |       |
+# Partition Information |         |       |
+# col_name              |data_type|comment|
+TraceDate               |string   |       |
+
+mqttconnectivitytimetoconnect
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+Trace_FLEET            |string   |       |
+Trace_CORRELATION_ID   |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+byteSize               |int      |       |
+clientLibraryType      |string   |       |
+endpointUri            |string   |       |
+timeToConnectDuration  |bigint   |       |
+timeout                |bigint   |       |
+fromTime               |timestamp|       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+TraceDate              |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+navigationsession
+col_name                     |data_type|comment|
+-----------------------------+---------+-------+
+Trace_UUID                   |string   |       |
+Trace_FLEET                  |string   |       |
+Trace_CORRELATION_ID         |string   |       |
+utc                          |bigint   |       |
+lon                          |double   |       |
+lat                          |double   |       |
+alt                          |double   |       |
+byteSize                     |int      |       |
+navigationDataMode           |string   |       |
+navigationEventType          |string   |       |
+navigationResumeFailureReason|string   |       |
+navigationType               |string   |       |
+fromTime                     |timestamp|       |
+Meta_LoadDate                |string   |       |
+Meta_LoadPipelineName        |string   |       |
+TraceDate                    |string   |       |
+# Partition Information      |         |       |
+# col_name                   |data_type|comment|
+TraceDate                    |string   |       |
+
+navsdkapicall
+col_name                                |data_type                                                                                                                                                                                                                                                      |comment|
+----------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID                              |string                                                                                                                                                                                                                                                         |       |
+Trace_FLEET                             |string                                                                                                                                                                                                                                                         |       |
+Trace_CORRELATION_ID                    |string                                                                                                                                                                                                                                                         |       |
+utc                                     |bigint                                                                                                                                                                                                                                                         |       |
+lon                                     |double                                                                                                                                                                                                                                                         |       |
+lat                                     |double                                                                                                                                                                                                                                                         |       |
+alt                                     |double                                                                                                                                                                                                                                                         |       |
+byteSize                                |int                                                                                                                                                                                                                                                            |       |
+evEnumerationRequestDetails             |struct<evSearchEnumerationType:string,utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,responseStatus:string,responseTime:bigint,source:string>           |       |
+evSearchRequestDetails                  |struct<plugAndChargeFilterApplied:boolean,searchLocation:struct<lon:double,lat:double,alt:double>,utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,respons|       |
+httpResponseCode                        |string                                                                                                                                                                                                                                                         |       |
+requestType                             |string                                                                                                                                                                                                                                                         |       |
+responseStatus                          |string                                                                                                                                                                                                                                                         |       |
+responseTime                            |bigint                                                                                                                                                                                                                                                         |       |
+reverseGeocoderRequestDetails           |struct<reverseGeocodeLocation:struct<lon:double,lat:double,alt:double>,utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,responseStatus:string,responseTime|       |
+source                                  |string                                                                                                                                                                                                                                                         |       |
+vehicleBrandListRequestDetails          |struct<engineTypeFilterApplied:boolean,vehicleTypeFilterApplied:boolean,utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,responseStatus:string,responseTim|       |
+vehicleModelListRequestDetails          |struct<brandIdFilterApplied:boolean,engineTypeFilterApplied:boolean,vehicleTypeFilterApplied:boolean,utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,resp|       |
+vehicleVariantMetadataListRequestDetails|struct<brandIdFilterApplied:boolean,engineTypeFilterApplied:boolean,modelIdFilterApplied:boolean,vehicleTypeFilterApplied:boolean,utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseD|       |
+fromTime                                |timestamp                                                                                                                                                                                                                                                      |       |
+Meta_LoadDate                           |string                                                                                                                                                                                                                                                         |       |
+Meta_LoadPipelineName                   |string                                                                                                                                                                                                                                                         |       |
+TraceDate                               |string                                                                                                                                                                                                                                                         |       |
+requestedDataSources                    |array<string>                                                                                                                                                                                                                                                  |       |
+responseDataSources                     |array<string>                                                                                                                                                                                                                                                  |       |
+autocompleteApiCall                     |struct<utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,responseStatus:string,responseTime:bigint,source:string>                                          |       |
+evPoiDetailsApiCall                     |struct<utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,responseStatus:string,responseTime:bigint,source:string>                                          |       |
+parkingProbabilityApiCall               |struct<utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,responseStatus:string,responseTime:bigint,source:string,parkingProbabilityPercent:float,searchLoca|       |
+poiDetailsApiCall                       |struct<utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,responseStatus:string,responseTime:bigint,source:string>                                          |       |
+searchApiCall                           |struct<utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,responseStatus:string,responseTime:bigint,source:string,areaProvided:boolean,brandFilterApplied:bo|       |
+vehicleVariantMetadataByIdApiCall       |struct<utc:bigint,lon:double,lat:double,alt:double,byteSize:int,httpResponseCode:string,requestedDataSources:array<string>,responseDataSources:array<string>,responseStatus:string,responseTime:bigint,source:string>                                          |       |
+# Partition Information                 |                                                                                                                                                                                                                                                               |       |
+# col_name                              |data_type                                                                                                                                                                                                                                                      |comment|
+TraceDate                               |string                                                                                                                                                                                                                                                         |       |
+
+navsdksettings
+col_name                  |data_type|comment|
+--------------------------+---------+-------+
+Trace_UUID                |string   |       |
+Trace_FLEET               |string   |       |
+Trace_CORRELATION_ID      |string   |       |
+utc                       |bigint   |       |
+lon                       |double   |       |
+lat                       |double   |       |
+alt                       |double   |       |
+byteSize                  |int      |       |
+junctionViewMode          |string   |       |
+preferredCPOCount         |int      |       |
+preferredEMSPCount        |int      |       |
+routeMergingFallbackStatus|string   |       |
+fromTime                  |timestamp|       |
+Meta_LoadDate             |string   |       |
+Meta_LoadPipelineName     |string   |       |
+TraceDate                 |string   |       |
+# Partition Information   |         |       |
+# col_name                |data_type|comment|
+TraceDate                 |string   |       |
+
+parkingprobabilityapicall
+col_name                 |data_type                               |comment|
+-------------------------+----------------------------------------+-------+
+Trace_UUID               |string                                  |       |
+Trace_FLEET              |string                                  |       |
+Trace_CORRELATION_ID     |string                                  |       |
+utc                      |bigint                                  |       |
+lon                      |double                                  |       |
+lat                      |double                                  |       |
+alt                      |double                                  |       |
+byteSize                 |int                                     |       |
+httpResponseCode         |string                                  |       |
+requestedDataSources     |array<string>                           |       |
+responseDataSources      |array<string>                           |       |
+responseStatus           |string                                  |       |
+responseTime             |bigint                                  |       |
+source                   |string                                  |       |
+parkingProbabilityPercent|float                                   |       |
+searchLocation           |struct<lon:double,lat:double,alt:double>|       |
+fromTime                 |timestamp                               |       |
+Meta_LoadDate            |string                                  |       |
+Meta_LoadPipelineName    |string                                  |       |
+TraceDate                |string                                  |       |
+# Partition Information  |                                        |       |
+# col_name               |data_type                               |comment|
+TraceDate                |string                                  |       |
+
+poidetailsapicall
+col_name               |data_type    |comment|
+-----------------------+-------------+-------+
+Trace_UUID             |string       |       |
+Trace_FLEET            |string       |       |
+Trace_CORRELATION_ID   |string       |       |
+utc                    |bigint       |       |
+lon                    |double       |       |
+lat                    |double       |       |
+alt                    |double       |       |
+byteSize               |int          |       |
+httpResponseCode       |string       |       |
+requestedDataSources   |array<string>|       |
+responseDataSources    |array<string>|       |
+responseStatus         |string       |       |
+responseTime           |bigint       |       |
+source                 |string       |       |
+fromTime               |timestamp    |       |
+Meta_LoadDate          |string       |       |
+Meta_LoadPipelineName  |string       |       |
+TraceDate              |string       |       |
+# Partition Information|             |       |
+# col_name             |data_type    |comment|
+TraceDate              |string       |       |
+
+reversegeocoderapicall
+col_name               |data_type                               |comment|
+-----------------------+----------------------------------------+-------+
+Trace_UUID             |string                                  |       |
+Trace_FLEET            |string                                  |       |
+Trace_CORRELATION_ID   |string                                  |       |
+utc                    |bigint                                  |       |
+lon                    |double                                  |       |
+lat                    |double                                  |       |
+alt                    |double                                  |       |
+byteSize               |int                                     |       |
+httpResponseCode       |string                                  |       |
+requestedDataSources   |array<string>                           |       |
+responseDataSources    |array<string>                           |       |
+responseStatus         |string                                  |       |
+responseTime           |bigint                                  |       |
+source                 |string                                  |       |
+reverseGeocodeLocation |struct<lon:double,lat:double,alt:double>|       |
+fromTime               |timestamp                               |       |
+Meta_LoadDate          |string                                  |       |
+Meta_LoadPipelineName  |string                                  |       |
+TraceDate              |string                                  |       |
+# Partition Information|                                        |       |
+# col_name             |data_type                               |comment|
+TraceDate              |string                                  |       |
+
+route
+col_name                           |data_type                                                                                                                                                                                                                                                      |comment|
+-----------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID                         |string                                                                                                                                                                                                                                                         |       |
+Trace_FLEET                        |string                                                                                                                                                                                                                                                         |       |
+Trace_CORRELATION_ID               |string                                                                                                                                                                                                                                                         |       |
+utc                                |bigint                                                                                                                                                                                                                                                         |       |
+lon                                |double                                                                                                                                                                                                                                                         |       |
+lat                                |double                                                                                                                                                                                                                                                         |       |
+alt                                |double                                                                                                                                                                                                                                                         |       |
+bytesize                           |int                                                                                                                                                                                                                                                            |       |
+alternativeRoute                   |struct<destination:struct<chargingParkUUID:string,distanceRemaining:double,evEnergyRequiredWh:float,point:struct<lon:double,lat:double,alt:double>,predictedChargingPowerW:float,trafficDelaySecs:int,transitTimeSecs:int,waypointType:string,suggestedChargeWh|       |
+audibleGuidance                    |array<struct<instruction:string,language:string>>                                                                                                                                                                                                              |       |
+avoidChargingParkUUIDs             |array<string>                                                                                                                                                                                                                                                  |       |
+backToRouteDataSource              |string                                                                                                                                                                                                                                                         |       |
+backToRouteFailedReason            |string                                                                                                                                                                                                                                                         |       |
+betterRouteProposalRemovedReason   |string                                                                                                                                                                                                                                                         |       |
+chargingParkUUIDs                  |array<string>                                                                                                                                                                                                                                                  |       |
+destination                        |struct<chargingParkUUID:string,distanceRemaining:double,evEnergyRequiredWh:float,point:struct<lon:double,lat:double,alt:double>,predictedChargingPowerW:float,trafficDelaySecs:int,transitTimeSecs:int,waypointType:string,suggestedChargeWh:float,chargingPark|       |
+destinationPosition                |struct<lon:double,lat:double,alt:double>                                                                                                                                                                                                                       |       |
+deviation                          |struct<dataSources:struct<activeRouteDataSource:string,replannedRouteDataSource:string>,deviationPosition:struct<lon:double,lat:double,alt:double>,isAudibleLaneGuidanceActive:boolean,isLaneLevelNavigationActive:boolean,manualReplanConfiguration:struct<avo|       |
+distanceToForkPoint                |double                                                                                                                                                                                                                                                         |       |
+distanceTravelled                  |double                                                                                                                                                                                                                                                         |       |
+energyConsumption                  |struct<measuredEvEnergyWh:float,predictedEvEnergyWh:float>                                                                                                                                                                                                     |       |
+evEnergyRequiredWh                 |float                                                                                                                                                                                                                                                          |       |
+lifecycleType                      |string                                                                                                                                                                                                                                                         |       |
+lowStateOfChargeAtArrival          |boolean                                                                                                                                                                                                                                                        |       |
+rejected                           |struct<dataSources:struct<activeRouteDataSource:string,replannedRouteDataSource:string>,rejectedReason:string,replanReason:string,routeDifferences:struct<distanceDifference:double,numChargingStopsDifference:int,trafficDelayDifference:bigint,transitTimeSec|       |
+replan                             |struct<dataSources:struct<activeRouteDataSource:string,replannedRouteDataSource:string>,deviationPosition:struct<lon:double,lat:double,alt:double>,isAudibleLaneGuidanceActive:boolean,isLaneLevelNavigationActive:boolean,manualReplanConfiguration:struct<avo|       |
+routeId                            |string                                                                                                                                                                                                                                                         |       |
+routeManuallyActivatedReasons      |array<string>                                                                                                                                                                                                                                                  |       |
+routingOptions                     |string                                                                                                                                                                                                                                                         |       |
+routingTripId                      |string                                                                                                                                                                                                                                                         |       |
+transitTimeSecs                    |int                                                                                                                                                                                                                                                            |       |
+visualGuidance                     |array<struct<drivingSide:string,instructionPosition:struct<lon:double,lat:double,alt:double>,instructionType:string,manoeuvrePosition:struct<lon:double,lat:double,alt:double>,nextRoadTypes:array<array<string>>,previousInstructionType:string,previousRoadTy|       |
+waypoints                          |array<struct<chargingParkUUID:string,distanceRemaining:double,evEnergyRequiredWh:float,point:struct<lon:double,lat:double,alt:double>,predictedChargingPowerW:float,trafficDelaySecs:int,transitTimeSecs:int,waypointType:string,suggestedChargeWh:float,chargi|       |
+fromTime                           |timestamp                                                                                                                                                                                                                                                      |       |
+Meta_LoadDate                      |string                                                                                                                                                                                                                                                         |       |
+Meta_LoadPipelineName              |string                                                                                                                                                                                                                                                         |       |
+TraceDate                          |string                                                                                                                                                                                                                                                         |       |
+arrivalDetectionMethod             |string                                                                                                                                                                                                                                                         |       |
+arrivalDetectionWaypointThreshold  |double                                                                                                                                                                                                                                                         |       |
+backToRouteCorridorRadius          |double                                                                                                                                                                                                                                                         |       |
+backToRouteLength                  |double                                                                                                                                                                                                                                                         |       |
+backToRouteMode                    |string                                                                                                                                                                                                                                                         |       |
+betterRouteProposalTransitionedFrom|string                                                                                                                                                                                                                                                         |       |
+betterRouteProposalTransitionedTo  |string                                                                                                                                                                                                                                                         |       |
+computedAs                         |string                                                                                                                                                                                                                                                         |       |
+distanceToBlockage                 |double                                                                                                                                                                                                                                                         |       |
+routeReplanResult                  |string                                                                                                                                                                                                                                                         |       |
+routePlanningErrorCode             |string                                                                                                                                                                                                                                                         |       |
+routeType                          |string                                                                                                                                                                                                                                                         |       |
+# Partition Information            |                                                                                                                                                                                                                                                               |       |
+# col_name                         |data_type                                                                                                                                                                                                                                                      |comment|
+TraceDate                          |string                                                                                                                                                                                                                                                         |       |
+
+routemerging
+col_name                  |data_type                                                                                                                                                                                                                                                      |comment|
+--------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID                |string                                                                                                                                                                                                                                                         |       |
+Trace_FLEET               |string                                                                                                                                                                                                                                                         |       |
+Trace_CORRELATION_ID      |string                                                                                                                                                                                                                                                         |       |
+utc                       |bigint                                                                                                                                                                                                                                                         |       |
+lon                       |double                                                                                                                                                                                                                                                         |       |
+lat                       |double                                                                                                                                                                                                                                                         |       |
+alt                       |double                                                                                                                                                                                                                                                         |       |
+byteSize                  |int                                                                                                                                                                                                                                                            |       |
+originalRouteDataSource   |string                                                                                                                                                                                                                                                         |       |
+replannedRouteDataSource  |string                                                                                                                                                                                                                                                         |       |
+routeId                   |string                                                                                                                                                                                                                                                         |       |
+routeMergingFailureReason |string                                                                                                                                                                                                                                                         |       |
+routeMergingResult        |string                                                                                                                                                                                                                                                         |       |
+routeMergingSummary       |struct<consumptionMergingSummary:struct<routeLegsTotalConsumptionWh:float,routePointsTotalConsumptionWh:float,routeSummaryTotalConsumptionWh:float>,mergedLastRoutePointOffset:double,mergedRouteLength:double,originalLastRoutePointOffset:double,originalRout|       |
+fromTime                  |timestamp                                                                                                                                                                                                                                                      |       |
+Meta_LoadDate             |string                                                                                                                                                                                                                                                         |       |
+Meta_LoadPipelineName     |string                                                                                                                                                                                                                                                         |       |
+TraceDate                 |string                                                                                                                                                                                                                                                         |       |
+routeMergingFallbackReason|string                                                                                                                                                                                                                                                         |       |
+# Partition Information   |                                                                                                                                                                                                                                                               |       |
+# col_name                |data_type                                                                                                                                                                                                                                                      |comment|
+TraceDate                 |string                                                                                                                                                                                                                                                         |       |
+
+routemerging_singlelayer
+col_name                                                                    |data_type|comment|
+----------------------------------------------------------------------------+---------+-------+
+Trace_UUID                                                                  |string   |       |
+Trace_FLEET                                                                 |string   |       |
+Trace_CORRELATION_ID                                                        |string   |       |
+utc                                                                         |bigint   |       |
+lon                                                                         |double   |       |
+lat                                                                         |double   |       |
+alt                                                                         |double   |       |
+byteSize                                                                    |int      |       |
+originalRouteDataSource                                                     |string   |       |
+replannedRouteDataSource                                                    |string   |       |
+routeId                                                                     |string   |       |
+routeMergingFailureReason                                                   |string   |       |
+routeMergingResult                                                          |string   |       |
+routeMergingSummary_consumptionMergingSummary_routeLegsTotalConsumptionWh   |float    |       |
+routeMergingSummary_consumptionMergingSummary_routePointsTotalConsumptionWh |float    |       |
+routeMergingSummary_consumptionMergingSummary_routeSummaryTotalConsumptionWh|float    |       |
+routeMergingSummary_mergedLastRoutePointOffset                              |double   |       |
+routeMergingSummary_mergedRouteLength                                       |double   |       |
+routeMergingSummary_originalLastRoutePointOffset                            |double   |       |
+routeMergingSummary_originalRouteLength                                     |double   |       |
+routeMergingSummary_routeLegsArrivalTimestamp                               |bigint   |       |
+routeMergingSummary_routeLegsTravelDuration                                 |bigint   |       |
+routeMergingSummary_routePointsArrivalTimestamp                             |bigint   |       |
+routeMergingSummary_routePointsTravelDuration                               |bigint   |       |
+routeMergingSummary_routeSummaryArrivalTimestamp                            |bigint   |       |
+routeMergingSummary_routeSummaryTravelDuration                              |bigint   |       |
+fromTime                                                                    |timestamp|       |
+Meta_LoadDate                                                               |string   |       |
+Meta_LoadPipelineName                                                       |string   |       |
+TraceDate                                                                   |string   |       |
+# Partition Information                                                     |         |       |
+# col_name                                                                  |data_type|comment|
+TraceDate                                                                   |string   |       |
+
+routeplanningresult
+col_name                         |data_type                                                                                                                                                                                                                                                      |comment|
+---------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID                       |string                                                                                                                                                                                                                                                         |       |
+Trace_FLEET                      |string                                                                                                                                                                                                                                                         |       |
+Trace_CORRELATION_ID             |string                                                                                                                                                                                                                                                         |       |
+utc                              |bigint                                                                                                                                                                                                                                                         |       |
+lon                              |double                                                                                                                                                                                                                                                         |       |
+lat                              |double                                                                                                                                                                                                                                                         |       |
+alt                              |double                                                                                                                                                                                                                                                         |       |
+byteSize                         |int                                                                                                                                                                                                                                                            |       |
+computationMode                  |string                                                                                                                                                                                                                                                         |       |
+itinerary                        |struct<destination:struct<personalChargingCapability:string,destinationId:string>,planningCriteria:array<struct<prefer:string,vehicleType:string,avoids:array<string>>>,summaryPlanningCriteria:struct<avoids:array<string>,prefer:string,vehicleType:string>> |       |
+longDistanceEVRouting            |boolean                                                                                                                                                                                                                                                        |       |
+maxAlternatives                  |int                                                                                                                                                                                                                                                            |       |
+planningFailure                  |struct<planningErrorCode:string>                                                                                                                                                                                                                               |       |
+planningSuccess                  |struct<plannedRoutes:array<struct<routeId:string,routeLegs:array<struct<routeLegLength:double,endOfLegChargingInformation:struct<isPlugAndChargeSupported:boolean,plannedChargingDuration:bigint>,travelDuration:bigint>>,routePlanningSummary:struct<tollPrice|       |
+routePlanningDuration            |bigint                                                                                                                                                                                                                                                         |       |
+fromTime                         |timestamp                                                                                                                                                                                                                                                      |       |
+Meta_LoadDate                    |string                                                                                                                                                                                                                                                         |       |
+Meta_LoadPipelineName            |string                                                                                                                                                                                                                                                         |       |
+TraceDate                        |string                                                                                                                                                                                                                                                         |       |
+mapGeography                     |string                                                                                                                                                                                                                                                         |       |
+mapType                          |string                                                                                                                                                                                                                                                         |       |
+routeReconstructionMode          |string                                                                                                                                                                                                                                                         |       |
+isMinChargeAtFirstChargingStopSet|boolean                                                                                                                                                                                                                                                        |       |
+isPlugAndChargePreferred         |boolean                                                                                                                                                                                                                                                        |       |
+isRouteUpdateRequested           |boolean                                                                                                                                                                                                                                                        |       |
+tollCostComputation              |string                                                                                                                                                                                                                                                         |       |
+isPoiRoutingWithEntryPoint       |boolean                                                                                                                                                                                                                                                        |       |
+# Partition Information          |                                                                                                                                                                                                                                                               |       |
+# col_name                       |data_type                                                                                                                                                                                                                                                      |comment|
+TraceDate                        |string                                                                                                                                                                                                                                                         |       |
+
+safetylocation
+col_name                |data_type                                                                                                                                                         |comment|
+------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------+
+Trace_UUID              |string                                                                                                                                                            |       |
+Trace_FLEET             |string                                                                                                                                                            |       |
+Trace_CORRELATION_ID    |string                                                                                                                                                            |       |
+utc                     |bigint                                                                                                                                                            |       |
+lon                     |double                                                                                                                                                            |       |
+lat                     |double                                                                                                                                                            |       |
+alt                     |double                                                                                                                                                            |       |
+byteSize                |int                                                                                                                                                               |       |
+decodeTime              |int                                                                                                                                                               |       |
+isIncompleteMapData     |boolean                                                                                                                                                           |       |
+matchedSegmentStretches |array<struct<segmentEndLocation:struct<lon:double,lat:double,alt:double>,segmentMatchStatus:string,segmentStartLocation:struct<lon:double,lat:double,alt:double>>>|       |
+openLRDecodedLength     |double                                                                                                                                                            |       |
+openLRDecoderDataVersion|int                                                                                                                                                               |       |
+openLRDecoderType       |string                                                                                                                                                            |       |
+openLRDecodingStatus    |string                                                                                                                                                            |       |
+openLRLocationRef       |string                                                                                                                                                            |       |
+safetyLocationId        |int                                                                                                                                                               |       |
+safetyLocationType      |string                                                                                                                                                            |       |
+speedLimitMps           |float                                                                                                                                                             |       |
+fromTime                |timestamp                                                                                                                                                         |       |
+Meta_LoadDate           |string                                                                                                                                                            |       |
+Meta_LoadPipelineName   |string                                                                                                                                                            |       |
+TraceDate               |string                                                                                                                                                            |       |
+mapDataSource           |string                                                                                                                                                            |       |
+# Partition Information |                                                                                                                                                                  |       |
+# col_name              |data_type                                                                                                                                                         |comment|
+TraceDate               |string                                                                                                                                                            |       |
+
+searchapicall
+col_name                    |data_type    |comment|
+----------------------------+-------------+-------+
+Trace_UUID                  |string       |       |
+Trace_FLEET                 |string       |       |
+Trace_CORRELATION_ID        |string       |       |
+utc                         |bigint       |       |
+lon                         |double       |       |
+lat                         |double       |       |
+alt                         |double       |       |
+byteSize                    |int          |       |
+httpResponseCode            |string       |       |
+requestedDataSources        |array<string>|       |
+responseDataSources         |array<string>|       |
+responseStatus              |string       |       |
+responseTime                |bigint       |       |
+source                      |string       |       |
+areaProvided                |boolean      |       |
+brandFilterApplied          |boolean      |       |
+categoryFilterApplied       |boolean      |       |
+countryCodeFilterApplied    |boolean      |       |
+evConnectorTypeFilterApplied|boolean      |       |
+evMaxPowerFilterApplied     |boolean      |       |
+evMinPowerFilterApplied     |boolean      |       |
+fuelFilterApplied           |boolean      |       |
+geobiasProvided             |boolean      |       |
+geopoliticalView            |string       |       |
+openingHoursRequested       |boolean      |       |
+queryStringProvided         |boolean      |       |
+resultTypesFilterApplied    |boolean      |       |
+routeProvided               |boolean      |       |
+sortOrderProvided           |boolean      |       |
+fromTime                    |timestamp    |       |
+Meta_LoadDate               |string       |       |
+Meta_LoadPipelineName       |string       |       |
+TraceDate                   |string       |       |
+# Partition Information     |             |       |
+# col_name                  |data_type    |comment|
+TraceDate                   |string       |       |
+
+searchrequest
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+Trace_FLEET            |string   |       |
+Trace_CORRELATION_ID   |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+byteSize               |int      |       |
+fromTime               |timestamp|       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+TraceDate              |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+tilegapsstate
+col_name                              |data_type                                                       |comment|
+--------------------------------------+----------------------------------------------------------------+-------+
+Trace_UUID                            |string                                                          |       |
+Trace_FLEET                           |string                                                          |       |
+Trace_CORRELATION_ID                  |string                                                          |       |
+utc                                   |bigint                                                          |       |
+lon                                   |double                                                          |       |
+lat                                   |double                                                          |       |
+alt                                   |double                                                          |       |
+byteSize                              |int                                                             |       |
+maximumTileGapResolutionTime          |bigint                                                          |       |
+meanTileGapResolutionTime             |bigint                                                          |       |
+noTileGapsTimePercent                 |float                                                           |       |
+standardDeviationTileGapResolutionTime|float                                                           |       |
+tileGapResolutions                    |array<struct<tilesResolveCount:bigint,timestampBoundary:bigint>>|       |
+totalTileGapsImpact                   |float                                                           |       |
+fromTime                              |timestamp                                                       |       |
+Meta_LoadDate                         |string                                                          |       |
+Meta_LoadPipelineName                 |string                                                          |       |
+TraceDate                             |string                                                          |       |
+# Partition Information               |                                                                |       |
+# col_name                            |data_type                                                       |comment|
+TraceDate                             |string                                                          |       |
+
+trace_counts
+col_name               |data_type      |comment|
+-----------------------+---------------+-------+
+UUID                   |string         |       |
+FLEET                  |string         |       |
+CORRELATION_ID         |string         |       |
+API_Counts             |map<string,int>|       |
+fromTime               |timestamp      |       |
+Meta_LoadDate          |string         |       |
+Meta_LoadPipelineName  |string         |       |
+Report_Date            |string         |       |
+# Partition Information|               |       |
+# col_name             |data_type      |comment|
+Report_Date            |string         |       |
+
+trace_meta
+col_name                    |data_type|comment|
+----------------------------+---------+-------+
+ID                          |bigint   |       |
+FLEET                       |string   |       |
+CORRELATION_ID              |string   |       |
+ORGANISATION                |string   |       |
+DEVICE_TYPE                 |string   |       |
+DEVICE_MANUF_NAME           |string   |       |
+OS_NAME_AND_VERSION         |string   |       |
+APPLICATION_NAME_AND_VERSION|string   |       |
+APPLICATION_VERSION         |int      |       |
+BUILD_NUMBER                |int      |       |
+TIME_RESOLUTION             |int      |       |
+HORIZONTAL_RESOLUTION       |int      |       |
+VERTICAL_RESOLUTION         |int      |       |
+BEARING_DIVISIONS           |int      |       |
+SPEED_RESOLUTION            |int      |       |
+TIME_SPAN_fromTime          |timestamp|       |
+TIME_SPAN_toTime            |timestamp|       |
+TIME_SPAN_secs              |double   |       |
+BOUNDS_west                 |double   |       |
+BOUNDS_south                |double   |       |
+BOUNDS_east                 |double   |       |
+BOUNDS_north                |double   |       |
+REGION                      |string   |       |
+USE                         |string   |       |
+EDITOR                      |string   |       |
+MANUFACTURE_DATE            |bigint   |       |
+GPS_SENSOR                  |string   |       |
+VEHICLE                     |string   |       |
+GPS_FIRMWARE                |string   |       |
+REPORT_INTERVAL_MS          |int      |       |
+REPORT_COUNT                |int      |       |
+FCD_VERSION                 |string   |       |
+REFINEMENT                  |string   |       |
+DECODER                     |string   |       |
+SENTINEL_TYPE               |string   |       |
+MAP_VERSION                 |string   |       |
+UNDER_SCRUTINY              |boolean  |       |
+UUID                        |string   |       |
+ANONYMISED                  |boolean  |       |
+SDK_VERSION                 |string   |       |
+VEHICLE_MANUFACTURER        |string   |       |
+EAGLE_DEVICE_camera         |string   |       |
+EAGLE_DEVICE_dbcVersion     |int      |       |
+EAGLE_DEVICE_gpsReceiver    |string   |       |
+EAGLE_DEVICE_version        |string   |       |
+Country                     |string   |       |
+Distance_Km                 |double   |       |
+Duration                    |double   |       |
+Meta_LoadDate               |string   |       |
+Meta_LoadPipelineName       |string   |       |
+TraceDate                   |string   |       |
+# Partition Information     |         |       |
+# col_name                  |data_type|comment|
+TraceDate                   |string   |       |
+
+trace_reports
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+fromTime               |timestamp|       |
+UUID                   |string   |       |
+FLEET                  |string   |       |
+CORRELATION_ID         |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+Report_Date            |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+Report_Date            |string   |       |
+
+trafficdatarequest
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+Trace_FLEET            |string   |       |
+Trace_CORRELATION_ID   |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+byteSize               |int      |       |
+dataRequestReason      |string   |       |
+dataRequestStatus      |string   |       |
+fromUtcMillis          |bigint   |       |
+incomingSizeBytes      |int      |       |
+outgoingSizeBytes      |int      |       |
+toUtcMillis            |bigint   |       |
+fromTime               |timestamp|       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+TraceDate              |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+trafficstartuptimes
+col_name                                |data_type|comment|
+----------------------------------------+---------+-------+
+Trace_UUID                              |string   |       |
+Trace_FLEET                             |string   |       |
+Trace_CORRELATION_ID                    |string   |       |
+utc                                     |bigint   |       |
+lon                                     |double   |       |
+lat                                     |double   |       |
+alt                                     |double   |       |
+byteSize                                |int      |       |
+timeUntilFirstMapMatchedTrafficAvailable|bigint   |       |
+timeUntilFirstPosition                  |bigint   |       |
+timeUntilFirstTrafficAvailable          |bigint   |       |
+fromTime                                |timestamp|       |
+Meta_LoadDate                           |string   |       |
+Meta_LoadPipelineName                   |string   |       |
+TraceDate                               |string   |       |
+# Partition Information                 |         |       |
+# col_name                              |data_type|comment|
+TraceDate                               |string   |       |
+
+trafficupdateprocessedsummary
+col_name                       |data_type|comment|
+-------------------------------+---------+-------+
+Trace_UUID                     |string   |       |
+Trace_FLEET                    |string   |       |
+Trace_CORRELATION_ID           |string   |       |
+utc                            |bigint   |       |
+lon                            |double   |       |
+lat                            |double   |       |
+alt                            |double   |       |
+byteSize                       |int      |       |
+fromUtcMillis                  |bigint   |       |
+mapName                        |string   |       |
+mapType                        |string   |       |
+numberOfAddedEvents            |int      |       |
+numberOfAvailableEvents        |int      |       |
+numberOfFailedEvents           |int      |       |
+numberOfIncompleteMapDataEvents|int      |       |
+numberOfOutdatedEvents         |int      |       |
+numberOfProcessedEvents        |int      |       |
+numberOfRemovedEvents          |int      |       |
+numberOfUpdatedEvents          |int      |       |
+toUtcMillis                    |bigint   |       |
+updateReason                   |string   |       |
+fromTime                       |timestamp|       |
+Meta_LoadDate                  |string   |       |
+Meta_LoadPipelineName          |string   |       |
+TraceDate                      |string   |       |
+numberOfPartialEvents          |int      |       |
+trafficFreshnessMillis         |bigint   |       |
+receivedLaneLevelEvents        |int      |       |
+numberOfRoutes                 |int      |       |
+# Partition Information        |         |       |
+# col_name                     |data_type|comment|
+TraceDate                      |string   |       |
+
+tripplanningresult
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+Trace_FLEET            |string   |       |
+Trace_CORRELATION_ID   |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+byteSize               |int      |       |
+calculationTimeMillis  |bigint   |       |
+departurePosition_lon  |double   |       |
+departurePosition_lat  |double   |       |
+departurePosition_alt  |double   |       |
+longDistanceEVRouting  |boolean  |       |
+maxAlternatives        |int      |       |
+planningErrorCode      |string   |       |
+planningMode           |string   |       |
+planningReason         |string   |       |
+planningResult         |string   |       |
+fromTime               |timestamp|       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+TraceDate              |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+updateregioninstalled
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+Trace_FLEET            |string   |       |
+Trace_CORRELATION_ID   |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+byteSize               |int      |       |
+errorCode              |string   |       |
+fromVersion            |int      |       |
+productId              |int      |       |
+regionId               |smallint |       |
+toVersion              |int      |       |
+updateDuration         |bigint   |       |
+updateProcessDuration  |bigint   |       |
+updateTrigger          |string   |       |
+fromTime               |timestamp|       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+TraceDate              |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |
+
+updateregionskipped
+col_name                   |data_type|comment|
+---------------------------+---------+-------+
+Trace_UUID                 |string   |       |
+Trace_FLEET                |string   |       |
+Trace_CORRELATION_ID       |string   |       |
+utc                        |bigint   |       |
+lon                        |double   |       |
+lat                        |double   |       |
+alt                        |double   |       |
+byteSize                   |int      |       |
+localUpdateRegionAgeDays   |int      |       |
+minAgeDays                 |int      |       |
+productId                  |int      |       |
+regionId                   |smallint |       |
+serverUpdateRegionSizeBytes|int      |       |
+serverUpdateRegionTimestamp|bigint   |       |
+updateTrigger              |string   |       |
+fromTime                   |timestamp|       |
+Meta_LoadDate              |string   |       |
+Meta_LoadPipelineName      |string   |       |
+TraceDate                  |string   |       |
+# Partition Information    |         |       |
+# col_name                 |data_type|comment|
+TraceDate                  |string   |       |
+
+vehicle
+col_name                   |data_type    |comment|
+---------------------------+-------------+-------+
+Trace_UUID                 |string       |       |
+Trace_FLEET                |string       |       |
+Trace_CORRELATION_ID       |string       |       |
+utc                        |bigint       |       |
+lon                        |double       |       |
+lat                        |double       |       |
+alt                        |double       |       |
+byteSize                   |int          |       |
+adrTunnelRestrictionCode   |string       |       |
+commercialVehicle          |boolean      |       |
+compatibleSocketOutletTypes|array<string>|       |
+engineType                 |string       |       |
+fuelTypes                  |array<string>|       |
+grossCombinedWeight        |int          |       |
+hazmatCodes                |array<string>|       |
+manufacturer               |string       |       |
+maxAxleWeight              |int          |       |
+maxSpeed                   |float        |       |
+model                      |string       |       |
+modelYear                  |int          |       |
+source                     |string       |       |
+vehicleInletTypes          |array<string>|       |
+vehicleType                |string       |       |
+fromTime                   |timestamp    |       |
+Meta_LoadDate              |string       |       |
+Meta_LoadPipelineName      |string       |       |
+TraceDate                  |string       |       |
+etcTransponderAvailability |string       |       |
+modelId                    |string       |       |
+nominalMaxChargeWh         |float        |       |
+vehicleHeight              |double       |       |
+vehicleLength              |double       |       |
+vehicleWidth               |double       |       |
+curbWeight                 |int          |       |
+# Partition Information    |             |       |
+# col_name                 |data_type    |comment|
+TraceDate                  |string       |       |
+
+vehiclebrandlistapicall
+col_name                |data_type    |comment|
+------------------------+-------------+-------+
+Trace_UUID              |string       |       |
+Trace_FLEET             |string       |       |
+Trace_CORRELATION_ID    |string       |       |
+utc                     |bigint       |       |
+lon                     |double       |       |
+lat                     |double       |       |
+alt                     |double       |       |
+byteSize                |int          |       |
+httpResponseCode        |string       |       |
+requestedDataSources    |array<string>|       |
+responseDataSources     |array<string>|       |
+responseStatus          |string       |       |
+responseTime            |bigint       |       |
+source                  |string       |       |
+engineTypeFilterApplied |boolean      |       |
+vehicleTypeFilterApplied|boolean      |       |
+fromTime                |timestamp    |       |
+Meta_LoadDate           |string       |       |
+Meta_LoadPipelineName   |string       |       |
+TraceDate               |string       |       |
+# Partition Information |             |       |
+# col_name              |data_type    |comment|
+TraceDate               |string       |       |
+
+vehiclemodellistapicall
+col_name|data_type|comment|
+--------+---------+-------+
+
+vehiclevariantmetadatabyidapicall
+col_name               |data_type    |comment|
+-----------------------+-------------+-------+
+Trace_UUID             |string       |       |
+Trace_FLEET            |string       |       |
+Trace_CORRELATION_ID   |string       |       |
+utc                    |bigint       |       |
+lon                    |double       |       |
+lat                    |double       |       |
+alt                    |double       |       |
+byteSize               |int          |       |
+httpResponseCode       |string       |       |
+requestedDataSources   |array<string>|       |
+responseDataSources    |array<string>|       |
+responseStatus         |string       |       |
+responseTime           |bigint       |       |
+source                 |string       |       |
+fromTime               |timestamp    |       |
+Meta_LoadDate          |string       |       |
+Meta_LoadPipelineName  |string       |       |
+TraceDate              |string       |       |
+# Partition Information|             |       |
+# col_name             |data_type    |comment|
+TraceDate              |string       |       |
+
+vehiclevariantmetadatalistapicall
+col_name                |data_type    |comment|
+------------------------+-------------+-------+
+Trace_UUID              |string       |       |
+Trace_FLEET             |string       |       |
+Trace_CORRELATION_ID    |string       |       |
+utc                     |bigint       |       |
+lon                     |double       |       |
+lat                     |double       |       |
+alt                     |double       |       |
+byteSize                |int          |       |
+httpResponseCode        |string       |       |
+requestedDataSources    |array<string>|       |
+responseDataSources     |array<string>|       |
+responseStatus          |string       |       |
+responseTime            |bigint       |       |
+source                  |string       |       |
+brandIdFilterApplied    |boolean      |       |
+engineTypeFilterApplied |boolean      |       |
+modelIdFilterApplied    |boolean      |       |
+vehicleTypeFilterApplied|boolean      |       |
+fromTime                |timestamp    |       |
+Meta_LoadDate           |string       |       |
+Meta_LoadPipelineName   |string       |       |
+TraceDate               |string       |       |
+# Partition Information |             |       |
+# col_name              |data_type    |comment|
+TraceDate               |string       |       |
+
+virtualhorizonavailability
+col_name               |data_type|comment|
+-----------------------+---------+-------+
+Trace_UUID             |string   |       |
+Trace_FLEET            |string   |       |
+Trace_CORRELATION_ID   |string   |       |
+utc                    |bigint   |       |
+lon                    |double   |       |
+lat                    |double   |       |
+alt                    |double   |       |
+byteSize               |int      |       |
+fromUtcMillis          |bigint   |       |
+invocationCount        |int      |       |
+newState               |string   |       |
+state                  |string   |       |
+toUtcMillis            |bigint   |       |
+fromTime               |timestamp|       |
+Meta_LoadDate          |string   |       |
+Meta_LoadPipelineName  |string   |       |
+TraceDate              |string   |       |
+# Partition Information|         |       |
+# col_name             |data_type|comment|
+TraceDate              |string   |       |

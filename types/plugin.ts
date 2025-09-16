@@ -30,12 +30,14 @@ export interface PluginKey {
 
 export enum PluginID {
   GOOGLE_SEARCH = "google-search",
-  AI_TELEMETRY_ASSISTANT = "ai-telemetry-assistant"
+  AI_TELEMETRY_ASSISTANT = "ai-telemetry-assistant",
+  MCP_CLIENT = "mcp-client"
 }
 
 export enum PluginName {
   GOOGLE_SEARCH = "Google Search",
-  AI_TELEMETRY_ASSISTANT = "AI Telemetry Assistant"
+  AI_TELEMETRY_ASSISTANT = "AI Telemetry Assistant",
+  MCP_CLIENT = "MCP Client"
 }
 
 export const Plugins: Record<PluginID, Plugin> = {
@@ -66,6 +68,11 @@ export const Plugins: Record<PluginID, Plugin> = {
         value: ""
       }
     ]
+  },
+  [PluginID.MCP_CLIENT]: {
+    id: PluginID.MCP_CLIENT,
+    name: PluginName.MCP_CLIENT,
+    requiredKeys: []
   }
 }
 

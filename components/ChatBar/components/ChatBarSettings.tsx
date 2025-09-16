@@ -15,14 +15,15 @@
  * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-import {IconFileExport} from "@tabler/icons-react"
+import {IconFileExport, IconServer} from "@tabler/icons-react"
 import {useTranslation} from "next-i18next"
-import React, {useContext} from "react"
+import React, {useContext, useState} from "react"
 
 import ChatBarContext from "@/components/ChatBar/ChatBar.context"
 import CleanupConversations from "@/components/ChatBar/components/CleanupConversations"
 import ClearAllConversations from "@/components/ChatBar/components/ClearAllConversations"
 import PluginKeyList from "@/components/ChatBar/components/PluginKeyList"
+import {MCPServerManager} from "@/components/MCP"
 import ApiKey from "@/components/Settings/ApiKey"
 import ImportData from "@/components/Settings/ImportData"
 import SidebarButton from "@/components/Sidebar/SidebarButton"
@@ -31,6 +32,7 @@ import HomeContext from "@/pages/api/home/home.context"
 
 export const ChatBarSettings = () => {
   const {t} = useTranslation("common")
+  const [isMCPManagerOpen, setIsMCPManagerOpen] = useState(false)
 
   const {isProtected, code, setCode} = useUnlock()
 
@@ -68,7 +70,17 @@ export const ChatBarSettings = () => {
       ) : null}
       {!serverSideApiKeyIsSet ? <ApiKey apiKey={apiKey} onApiKeyChange={handleApiKeyChange} /> : null}
       {!serverSidePluginKeysSet ? <PluginKeyList /> : null}
+      <SidebarButton
+        text={t("MCP Servers")}
+        icon={<IconServer size={18} />}
+        onClick={() => setIsMCPManagerOpen(true)}
+      />
       {isProtected ? <UnlockCodeEditor unlockCode={code} onUnlockCodeChange={setCode} /> : null}
+      
+      <MCPServerManager
+        isOpen={isMCPManagerOpen}
+        onClose={() => setIsMCPManagerOpen(false)}
+      />
     </div>
   )
 }

@@ -251,6 +251,7 @@ export const ChatInput = ({modelId, onSend, onRegenerate, stopConversationRef, t
       imagesElement.innerHTML = ""
     }
     const message: Message = {role: "user", content: messageContent}
+    console.log('ChatInput sending message with plugin:', plugin?.id, plugin?.name)
     onSend(message, plugin)
     setContent("")
     setPlugin(null)

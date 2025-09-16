@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Databricks Authentication</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔐 Processing Authentication...</h2>
+        <div class="spinner"></div>
+        <p>Please wait while we complete your Databricks authentication.</p>
+    </div>
+
+    <script>
+        // Extract URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const state = urlParams.get('state');
+        const error = urlParams.get('error');
+        const errorDescription = urlParams.get('error_description');
+
+        if (error) {
+            // Handle OAuth error
+            document.querySelector('.container').innerHTML = `
+                <h2>❌ Authentication Error</h2>
+                <p><strong>Error:</strong> ${error}</p>
+                <p><strong>Description:</strong> ${errorDescription || 'Unknown error'}</p>
+                <button onclick="window.close()" style="
+                    background: #dc3545; 
+                    color: white; 
+                    padding: 10px 20px; 
+                    border: none; 
+                    border-radius: 4px; 
+                    cursor: pointer;
+                    margin-top: 20px;
+                ">Close Window</button>
+            `;
+            
+            // Notify parent window of error
+            if (window.opener) {
+                window.opener.postMessage({
+                    type: 'DATABRICKS_AUTH_ERROR',
+                    error: error,
+                    description: errorDescription
+                }, '*');
+            }
+        } else if (code && state) {
+            // Forward to our API endpoint for processing
+            const sessionId = localStorage.getItem('databricks-session-id') || 'unknown';
+            
+            fetch('/api/auth/databricks/callback', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    code: code,
+                    state: state,
+                    session_id: sessionId
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Success
+                    document.querySelector('.container').innerHTML = `
+                        <h2>✅ Authentication Successful!</h2>
+                        <p>You are now connected to Databricks and can use the Telemetry Assistant.</p>
+                        <p><strong>Token expires in:</strong> ${Math.floor(data.expiresIn / 3600)} hours</p>
+                        <button onclick="window.close()" style="
+                            background: #28a745; 
+                            color: white; 
+                            padding: 12px 24px; 
+                            border: none; 
+                            border-radius: 6px; 
+                            cursor: pointer;
+                            font-size: 16px;
+                            margin-top: 20px;
+                        ">Close Window</button>
+                    `;
+                    
+                    // Notify parent window of success
+                    if (window.opener) {
+                        window.opener.postMessage({
+                            type: 'DATABRICKS_AUTH_SUCCESS',
+                            sessionId: data.sessionId,
+                            expiresIn: data.expiresIn,
+                            message: 'Databricks authentication successful'
+                        }, '*');
+                    }
+                    
+                    // Auto-close after 3 seconds
+                    setTimeout(() => window.close(), 3000);
+                } else {
+                    throw new Error(data.error || 'Authentication processing failed');
+                }
+            })
+            .catch(error => {
+                // Error processing
+                document.querySelector('.container').innerHTML = `
+                    <h2>❌ Processing Error</h2>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <button onclick="window.close()" style="
+                        background: #dc3545; 
+                        color: white; 
+                        padding: 10px 20px; 
+                        border: none; 
+                        border-radius: 4px; 
+                        cursor: pointer;
+                        margin-top: 20px;
+                    ">Close Window</button>
+                `;
+                
+                // Notify parent window of error
+                if (window.opener) {
+                    window.opener.postMessage({
+                        type: 'DATABRICKS_AUTH_ERROR',
+                        error: error.message
+                    }, '*');
+                }
+            });
+        } else {
+            // No code or state - invalid callback
+            document.querySelector('.container').innerHTML = `
+                <h2>❌ Invalid Callback</h2>
+                <p>Missing required authentication parameters.</p>
+                <button onclick="window.close()" style="
+                    background: #dc3545; 
+                    color: white; 
+                    padding: 10px 20px; 
+                    border: none; 
+                    border-radius: 4px; 
+                    cursor: pointer;
+                    margin-top: 20px;
+                ">Close Window</button>
+            `;
+        }
+    </script>
+</body>
+</html>

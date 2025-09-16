@@ -48,6 +48,8 @@ const useApiService = () => {
         return getApiUrl("/api/google")
       } else if (plugin && plugin.id === PluginID.AI_TELEMETRY_ASSISTANT) {
         return getApiUrl("/api/telemetry")
+      } else if (plugin && plugin.id === PluginID.MCP_CLIENT) {
+        return getApiUrl("/api/mcp")
       } else {
         return getApiUrl("/api/chat")
       }

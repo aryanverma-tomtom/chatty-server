@@ -35,6 +35,7 @@ import {Plugin} from "@/types/plugin"
 import {NEW_CONVERSATION_TITLE} from "@/utils/app/const"
 import {saveConversationsHistory, saveSelectedConversation} from "@/utils/app/conversations"
 
+
 interface Props {
   stopConversationRef: MutableRefObject<boolean>
 }
@@ -74,6 +75,7 @@ const Chat = memo(({stopConversationRef}: Props) => {
 
   const handleSendMessage = useCallback(
     async (message: Message, deleteCount = 0, plugin: Plugin | null = null) => {
+      console.log('Chat.handleSendMessage called with plugin:', plugin?.id, plugin?.name)
       if (!selectedConversation) {
         return
       }
@@ -110,6 +112,7 @@ const Chat = memo(({stopConversationRef}: Props) => {
         reasoningEffort: updatedConversation.reasoningEffort
       }
       const endpoint = getEndpoint(plugin)
+      console.log('Using endpoint:', endpoint, 'for plugin:', plugin?.id)
       let body
       if (!plugin) {
         body = chatBody
@@ -132,6 +135,19 @@ const Chat = memo(({stopConversationRef}: Props) => {
           databricksTokenPassphrase: pluginKeys
             .find((key) => key.pluginId === "ai-telemetry-assistant")
             ?.requiredKeys.find((key) => key.key === "DATABRICKS_TOKEN_PASSPHRASE")?.value
+        }
+      } else if (plugin.id === "mcp-client") {
+        // For MCP client, let the LLM decide which tools to use
+        // We'll send available tools info to the API so the LLM can make decisions
+        const { mcpClient } = await import('@/services/mcpClientService')
+        const availableTools = mcpClient.getAllTools()
+        
+        console.log('Chat: Available MCP tools:', availableTools.map(t => ({ name: t.name, description: t.description, serverId: t.serverId })))
+        console.log('Chat: MCP Client instance ID:', (mcpClient as any).__instanceId || 'no-id')
+        
+        body = {
+          ...chatBody,
+          availableTools: availableTools
         }
       } else {
         body = chatBody
@@ -232,14 +248,16 @@ const Chat = memo(({stopConversationRef}: Props) => {
 
         // Get response data (as JSON for plugin, as reader for OpenAI).
         console.debug(`HTTP get data...`)
-        const data = plugin ? await response.json() : response.body?.getReader()
+        const contentType = response.headers.get('content-type') || ''
+        const isStreamingResponse = contentType.includes('text/plain')
+        const data = (plugin && !isStreamingResponse) ? await response.json() : response.body?.getReader()
         if (!data) {
           console.debug(`HTTP get data: no data`)
           homeDispatch({field: "loading", value: false})
           homeDispatch({field: "messageIsStreaming", value: false})
           return
         }
-        if (!plugin) {
+        if (!plugin || isStreamingResponse) {
           // Update name of conversation when first message is received and the name is still the default value.
           if (updatedConversation.messages.length === 1 && updatedConversation.name === t(NEW_CONVERSATION_TITLE)) {
             const maxTitleLength = 30
